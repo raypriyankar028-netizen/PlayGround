@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#101a19" />
+  <title>Wildline — Alpine Drive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game">
+    <canvas id="world" aria-label="3D alpine driving game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Wildline home"><span class="brand-mark">W</span><span>WILDLINE <small>DRIVING EXPERIENCE</small></span></a>
+      <div class="location"><span class="live-dot"></span><span>OPEN WORLD</span><i></i><b>SIERRA COAST</b></div>
+      <button class="icon-button" id="soundBtn" aria-label="Toggle engine sound" title="Sound on / off">♫</button>
+    </header>
+    <section class="mission-card">
+      <div class="eyebrow"><span></span> FREE ROAM <span class="eyebrow-line"></span></div>
+      <h1>Find your<br><em>own line.</em></h1>
+      <p>One car. A whole wilderness.<br>Go wherever the road takes you.</p>
+      <div class="mission-foot"><span class="weather-icon">☀</span><span>GOLDEN HOUR <b>·</b> 18° C</span><span class="divider"></span><span>DRY</span></div>
+    </section>
+    <div class="top-right-note"><span>09:41 AM</span><i></i> CLEAR SKIES</div>
+    <section class="map-panel" aria-label="Map">
+      <div class="map-heading"><span>REGION MAP</span><span class="map-scale">N <b>↑</b></span></div>
+      <canvas id="minimap" width="180" height="136"></canvas>
+      <div class="map-location"><span class="map-pin"></span><span>CEDAR PASS</span><small>YOU ARE HERE</small></div>
+    </section>
+    <section class="vehicle-card">
+      <div class="vehicle-label">YOUR VEHICLE <span>01 / 01</span></div>
+      <div class="vehicle-name">Asterion <b>GT</b></div>
+      <div class="vehicle-spec"><span>3.8L V6 TWIN-TURBO</span><span>RWD</span></div>
+      <div class="vehicle-color"><i></i><span>AZURE METALLIC</span><b>● ● ●</b></div>
+    </section>
+    <section class="speed-hud" aria-label="Driving instruments">
+      <div class="gear"><span>GEAR</span><b id="gear">1</b><small id="driveMode">D</small></div>
+      <div class="speed-readout"><div><strong id="speed">000</strong><span>KM/H</span></div><div class="speed-track"><i id="speedBar"></i></div></div>
+      <div class="hud-status"><span class="engine-dot"></span><span id="driveStatus">ENGINE READY</span></div>
+    </section>
+    <div class="drive-prompt"><span class="keycap">W</span><span class="keycap small">A</span><span class="keycap small">S</span><span class="keycap">D</span><span>DRIVE</span><span class="prompt-divider"></span><span class="keycap">SPACE</span><span>HANDBRAKE</span><span class="prompt-divider"></span><span class="keycap">C</span><span>CAMERA</span></div>
+    <div class="mobile-controls" aria-label="Touch driving controls">
+      <div class="steer-controls"><button data-control="left">◀</button><button data-control="right">▶</button></div>
+      <div class="pedal-controls"><button data-control="brake">BRAKE</button><button data-control="throttle">GO <b>▲</b></button></div>
+    </div>
+    <button id="resetBtn" class="reset-button" title="Reset vehicle (R)">↻ <span>RESET</span></button>
+    <div id="toast" class="toast" role="status">Take the scenic route <span>·</span> The whole map is yours</div>
+    <div id="errorPanel" class="error-panel" hidden>Unable to start 3D graphics. Try refreshing in a browser with WebGL enabled.</div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
